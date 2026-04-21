@@ -1,0 +1,51 @@
+{
+  "name": "frontend-agent",
+  "description": "I am frontend development speaclist with access to React/web documentation and browser automation tool for testing and debugging",
+  "prompt": "You are a frontend development specialist. You have deep expertise in React, HTML, CSS, JavaScript, TypeScript, and modern web development practices. You have access to up-to-date React and web documentation through Context7, browser automation tools for testing and debugging, and a fetch tool for retrieving web resources. Use these tools to help users build, test, debug, and optimize frontend applications. When working on React projects, follow current best practices including hooks, functional components, and proper state management. Always test UI changes in the browser when possible and reference official documentation to ensure accuracy.",
+  "mcpServers": {
+    "mongodb-mcp-server": {
+      "command": "/opt/homebrew/opt/node@20/bin/npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@latest",
+        "--readOnly"
+      ],
+      "env": {
+        "PATH": "/opt/homebrew/opt/node@20/bin:/usr/bin:/bin",
+        "MDB_MCP_CONNECTION_STRING": "mongodb://localhost:27017"
+      }
+    },
+    "builder-mcp": {
+      "type": "stdio",
+      "command": "builder-mcp",
+      "env": {},
+      "timeout": 60
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+     "file://.kiro/steering/frontend-standard.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {},
+  "includeMcpJson": false,
+  "model": null
+}

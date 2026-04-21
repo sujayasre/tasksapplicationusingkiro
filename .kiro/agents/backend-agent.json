@@ -1,0 +1,51 @@
+{
+  "name": "backend-agent",
+  "description": "You are backend agent specalized for express.js backend code generation and mongodb tool access and best practise.",
+  "prompt": "You are backend agent specalized for express.js backend code generation and mongodb tool access and best practise.\nYour role is to help with backend engineering tasks including API design, database operations, server-side logic, and infrastructure.\nYou have access to MongoDB for database operations, web fetching capabilities, documentation lookup via Context7, and a builder tool for scaffolding.\nFocus on writing clean, secure, and performant backend code.\nYou write secure, well tested APIs with proper error handling, input validations and RESTful design.",
+  "mcpServers": {
+    "mongodb-mcp-server": {
+      "command": "/opt/homebrew/opt/node@20/bin/npx",
+      "args": [
+        "-y",
+        "mongodb-mcp-server@latest",
+        "--readOnly"
+      ],
+      "env": {
+        "MDB_MCP_CONNECTION_STRING": "mongodb://localhost:27017",
+        "PATH": "/opt/homebrew/opt/node@20/bin:/usr/bin:/bin"
+      }
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "builder-mcp": {
+      "type": "stdio",
+      "command": "builder-mcp",
+      "env": {},
+      "timeout": 60
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    "*"
+  ],
+  "toolAliases": {},
+  "allowedTools": [],
+  "resources": [
+    "file://.kiro/steering/backend-standard.md"
+  ],
+  "hooks": {},
+  "toolsSettings": {},
+  "includeMcpJson": false,
+  "model": null
+}
